@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BRASA PURA — Hamburgueria &amp; Defumados Artesanais</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Oswald & Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700;800&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Font Awesome Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              obsidian: '#09090b',
+              charcoal: '#121215',
+              surface: '#18181b',
+              border: '#27272a',
+              amber: '#E59A24',
+              amberDark: '#c47d15',
+              olive: '#7FA638',
+              smoke: '#a1a1aa'
+            }
+          },
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles: Typography & Texture -->
+<style data-purpose="custom-styling">
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    
+    .font-monumental {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: -0.03em;
+      line-height: 0.85;
+    }
+
+    /* Ambient spotlight glow */
+    .hero-glow {
+      background: radial-gradient(circle at 50% 50%, rgba(229, 154, 36, 0.16) 0%, rgba(9, 9, 11, 0) 70%);
+    }
+
+    .badge-blur {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E59A24;
+    }
+  </style>
+</head>
+<body class="selection:bg-brand-amber selection:text-black antialiased relative">
+<!-- BEGIN: NavigationBar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#09090b]/90 border-b border-brand-border/60 badge-blur transition-all duration-300">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-20">
+<!-- Brand Logo -->
+<a class="flex items-center gap-3 group" data-purpose="site-brand" href="#">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-amber to-amber-700 flex items-center justify-center text-black shadow-lg shadow-brand-amber/20 group-hover:rotate-6 transition-transform">
+<i class="fa-solid fa-fire text-xl"></i>
+</div>
+<div>
+<span class="font-display text-2xl font-bold tracking-wider text-white uppercase flex items-center gap-1.5">
+              BRASA <span class="text-brand-amber">PURA</span>
+</span>
+<span class="block text-[10px] tracking-[0.25em] text-brand-smoke font-medium uppercase -mt-1">
+              Hamburgueria &amp; Defumados
+            </span>
+</div>
+</a>
+<!-- Desktop Navigation Links -->
+<nav class="hidden lg:flex items-center gap-8 text-sm font-medium tracking-wide">
+<a class="text-white hover:text-brand-amber transition-colors flex items-center gap-1.5" href="#inicio">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-amber"></span> Início
+          </a>
+<a class="text-zinc-400 hover:text-white transition-colors" href="#cardapio">Cardápio do Chef</a>
+<a class="text-zinc-400 hover:text-white transition-colors" href="#pilares">Nossos Segredos</a>
+<a class="text-zinc-400 hover:text-white transition-colors" href="#avaliacoes">Avaliações</a>
+<a class="text-zinc-400 hover:text-white transition-colors" href="#contato">Onde Estamos</a>
+</nav>
+<!-- Status, Contact & CTA Button -->
+<div class="flex items-center gap-4">
+<!-- Live Status Indicator -->
+<div class="hidden md:flex flex-col text-right pr-3 border-r border-zinc-800" data-purpose="store-status">
+<span class="inline-flex items-center justify-end gap-1.5 text-[11px] font-semibold text-emerald-400 tracking-wider uppercase">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+</span>
+              Chapa Acesa Agora
+            </span>
+<a class="text-xs font-bold text-zinc-300 hover:text-brand-amber transition-colors" href="tel:+5511994040599">
+              (11) 99404-0599
+            </a>
+</div>
+<!-- Bag Button with Badge -->
+<button aria-label="Sacola de Pedidos" class="relative p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-brand-amber hover:border-brand-amber/50 transition-all duration-200" id="openBagBtn">
+<i class="fa-solid fa-bag-shopping text-lg"></i>
+<span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-brand-amber text-black text-[11px] font-bold flex items-center justify-center shadow-md" id="bagCounter">
+              2
+            </span>
+</button>
+<!-- Order Online CTA Button -->
+<a class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-amber hover:bg-amber-400 text-black font-bold text-xs uppercase tracking-wider shadow-lg shadow-brand-amber/20 hover:scale-105 active:scale-95 transition-all" href="#cardapio">
+<i class="fa-solid fa-bolt"></i>
+            Fazer Pedido Online
+          </a>
+</div>
+</div>
+</div>
+</header>
+<!-- END: NavigationBar -->
+<main>
+<!-- BEGIN: HeroSection -->
+<section class="relative min-h-screen pt-28 pb-16 lg:pt-36 lg:pb-24 flex items-center justify-center overflow-hidden bg-brand-obsidian" id="inicio">
+<!-- Ambient Lighting Radial Glow -->
+<div class="absolute inset-0 hero-glow pointer-events-none z-0"></div>
+<!-- Monumental Background Typography (Depth Effect) -->
+<div aria-hidden="true" class="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden">
+<h1 class="font-monumental text-[18vw] font-black uppercase text-zinc-800/20 tracking-tighter transform scale-y-110">
+          SMASH &amp; FOGO
+        </h1>
+</div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
+<!-- Hero Left Column: Proposition & Story -->
+<div class="lg:col-span-4 text-center lg:text-left order-2 lg:order-1">
+<!-- Quality Seal Badge -->
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-brand-amber/40 text-brand-amber text-xs font-semibold uppercase tracking-wider mb-6 badge-blur">
+<i class="fa-solid fa-stamp text-xs"></i>
+              100% Carne Angus Fresca • Moída no Dia
+            </div>
+<!-- Main Heading -->
+<h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.1] tracking-tight mb-5">
+              O HAMBÚRGUER PERFEITO EXISTE E É <span class="text-brand-amber underline decoration-brand-amber/40 decoration-4 underline-offset-4">FORJADO NO FOGO</span>.
+            </h2>
+<!-- Editorial Copy -->
+<p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-8 max-w-lg mx-auto lg:mx-0">
+              Pão brioche de fermentação natural selado com manteiga clarificada, crosta ultra crocante de Maillard e queijo fundido artesanalmente com técnica de defumação lenta a lenha de macieira.
+            </p>
+<!-- Action Buttons -->
+<div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+<a class="px-7 py-3.5 rounded-full bg-brand-amber hover:bg-amber-400 text-black font-extrabold text-sm uppercase tracking-wider shadow-xl shadow-brand-amber/20 hover:scale-105 transition-all inline-flex items-center gap-2.5" href="#cardapio">
+<i class="fa-solid fa-motorcycle"></i>
+                Pedir Agora Delivery
+              </a>
+<a class="px-6 py-3.5 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 hover:text-white font-semibold text-sm tracking-wide transition-all inline-flex items-center gap-2" href="#cardapio">
+                Explorar o Cardápio
+                <i class="fa-solid fa-arrow-down text-xs text-brand-amber animate-bounce"></i>
+</a>
+</div>
+<!-- Micro Ratings Row -->
+<div class="mt-10 pt-6 border-t border-zinc-800/70 flex items-center justify-center lg:justify-start gap-4 text-xs text-zinc-400">
+<div class="flex text-brand-amber text-sm">
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+</div>
+<span class="text-zinc-300 font-bold">4.9 / 5.0</span>
+<span class="text-zinc-500">•</span>
+<span>Mais de 18.000 burgers entregues</span>
+</div>
+</div>
+<!-- Hero Center Column: Centerpiece Hero Burger -->
+<div class="lg:col-span-5 flex flex-col items-center justify-center relative order-1 lg:order-2" data-purpose="hero-burger-centerpiece">
+<!-- Focal Dish Presentation with Soft Shadow -->
+<div class="relative w-full max-w-[420px] aspect-square flex items-center justify-center group">
+<!-- Glow Disc under burger -->
+<div class="absolute inset-0 bg-brand-amber/20 rounded-full blur-3xl transform scale-75 group-hover:scale-90 transition-transform duration-700"></div>
+<!-- Centerpiece Master Burger Image -->
+<img alt="Smash Trufado Brasa Pura com crosta rendada e queijo cheddar fundido" class="relative z-10 w-full h-full object-contain filter drop-shadow-[0_20px_45px_rgba(0,0,0,0.9)] transform group-hover:scale-105 transition-transform duration-500" id="heroBurgerImg" src="https://lh3.googleusercontent.com/aida/ALJJyrDsGg1wEVEDIRoesPdhPFI7v_RoDlydlakB_fCGn-yenGEyTUcomUEva94GNa5637eorQ7Qlmk_V56aOoKwubbwBkUhdUvgCay7Mo3uS_wD6ZpIAc57hL2G6A87sXo-j2MGvn-2EIySTqmc1ozrimCg3GqtGsxRP4cIBJKgI26AMPfTqghLtHPamLLDAW89EzwNeJ0b_NArsT3q_rlkciLVTrp0jgu9owezX3Wy3lbrqA"/>
+</div>
+<!-- Recipe Highlight Tag below Burger -->
+<div class="relative z-20 -mt-2 inline-flex items-center gap-3 bg-zinc-950/90 border border-zinc-800 rounded-full px-5 py-2 badge-blur shadow-2xl">
+<span class="w-2 h-2 rounded-full bg-brand-olive animate-pulse"></span>
+<span class="text-xs uppercase font-extrabold tracking-widest text-zinc-200" id="heroBurgerTitle">
+                DUPLO SMASH TRUFADO &amp; BACON ARTESANAL
+              </span>
+<span class="text-xs font-black text-brand-amber" id="heroBurgerPrice">R$ 44,90</span>
+</div>
+</div>
+<!-- Hero Right Column: Interactive Quick Selector / Tasters -->
+<div class="lg:col-span-3 order-3">
+<div class="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-5 badge-blur shadow-xl">
+<div class="flex items-center justify-between pb-3 mb-4 border-b border-zinc-800">
+<span class="text-xs font-bold uppercase tracking-wider text-brand-smoke">Seleção de Destaques</span>
+<span class="text-[11px] text-brand-amber font-mono">3 Sugestões</span>
+</div>
+<!-- Quick burger selector buttons -->
+<div class="space-y-3" data-purpose="hero-thumbnail-selector">
+<!-- Thumb 1 (Active) -->
+<button class="hero-thumb-btn w-full flex items-center gap-3 p-2.5 rounded-xl bg-zinc-800/90 border-2 border-brand-amber text-left transition-all hover:bg-zinc-800" onclick="selectHeroBurger('https://lh3.googleusercontent.com/aida/ALJJyrDsGg1wEVEDIRoesPdhPFI7v_RoDlydlakB_fCGn-yenGEyTUcomUEva94GNa5637eorQ7Qlmk_V56aOoKwubbwBkUhdUvgCay7Mo3uS_wD6ZpIAc57hL2G6A87sXo-j2MGvn-2EIySTqmc1ozrimCg3GqtGsxRP4cIBJKgI26AMPfTqghLtHPamLLDAW89EzwNeJ0b_NArsT3q_rlkciLVTrp0jgu9owezX3Wy3lbrqA', 'DUPLO SMASH TRUFADO &amp; BACON ARTESANAL', 'R$ 44,90', this)">
+<img alt="Duplo Smash Trufado" class="w-14 h-14 object-cover rounded-lg bg-black/40" src="https://lh3.googleusercontent.com/aida/ALJJyrDsGg1wEVEDIRoesPdhPFI7v_RoDlydlakB_fCGn-yenGEyTUcomUEva94GNa5637eorQ7Qlmk_V56aOoKwubbwBkUhdUvgCay7Mo3uS_wD6ZpIAc57hL2G6A87sXo-j2MGvn-2EIySTqmc1ozrimCg3GqtGsxRP4cIBJKgI26AMPfTqghLtHPamLLDAW89EzwNeJ0b_NArsT3q_rlkciLVTrp0jgu9owezX3Wy3lbrqA"/>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-bold text-white truncate">Duplo Smash Trufado</p>
+<p class="text-[11px] text-zinc-400">Crosta de Maillard e aioli trufado</p>
+<p class="text-xs font-extrabold text-brand-amber mt-0.5">R$ 44,90</p>
+</div>
+</button>
+<!-- Thumb 2 -->
+<button class="hero-thumb-btn w-full flex items-center gap-3 p-2.5 rounded-xl bg-zinc-950/60 border border-zinc-800 text-left transition-all hover:bg-zinc-800/80 hover:border-zinc-700" onclick="selectHeroBurger('https://lh3.googleusercontent.com/aida/ALJJyrDH27BfnSEbr2SvLdQ1OsBUQviHWHk_jwYkFccNT26NAOtV6k2paTiRBOxjBWuxX4VRUjRwBI4G1CkzwE1Ap82TK7-Sn9tT_vd1vc1mK-JA6rLV_ORniwMrSIj1Lbpu_bHOrX7XYmENRU3oaSkF7l6lPmxogIMvKAsDGERJqy_RWwTjXZi1RuGFxBRfbuw0_4ifavjQynSThx7PEn5hYEdldPq3Gml9Q1dUNMcUwbUJsQ', 'BRISKET DEFUMADO 12H NO PIT SMOKER', 'R$ 48,90', this)">
+<img alt="Brisket Defumado 12h" class="w-14 h-14 object-cover rounded-lg bg-black/40" src="https://lh3.googleusercontent.com/aida/ALJJyrDH27BfnSEbr2SvLdQ1OsBUQviHWHk_jwYkFccNT26NAOtV6k2paTiRBOxjBWuxX4VRUjRwBI4G1CkzwE1Ap82TK7-Sn9tT_vd1vc1mK-JA6rLV_ORniwMrSIj1Lbpu_bHOrX7XYmENRU3oaSkF7l6lPmxogIMvKAsDGERJqy_RWwTjXZi1RuGFxBRfbuw0_4ifavjQynSThx7PEn5hYEdldPq3Gml9Q1dUNMcUwbUJsQ"/>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-bold text-white truncate">Brisket BBQ Smoke</p>
+<p class="text-[11px] text-zinc-400">Onion rings &amp; queijo provolone</p>
+<p class="text-xs font-extrabold text-brand-amber mt-0.5">R$ 48,90</p>
+</div>
+</button>
+<!-- Thumb 3 -->
+<button class="hero-thumb-btn w-full flex items-center gap-3 p-2.5 rounded-xl bg-zinc-950/60 border border-zinc-800 text-left transition-all hover:bg-zinc-800/80 hover:border-zinc-700" onclick="selectHeroBurger('https://lh3.googleusercontent.com/aida/ALJJyrACEzrlQgOyt47arMUd6PtQY08Ahj_wYybQOMujuR1LjPyMve8xdufIZKUeAFYU-NvDOxiqhvh3qArDJAKaKlTMcj-zKWEcH-bKUB0CnKQbz0Z5mHM0KWrvpkEzkwYU1j1P3MyHQGR5XVQuX9Wg48bEMzcA3qYHWpAWSGO4Rtt3qI0ryIifRKWRIZhU-TIrgMPiE4MBpdfu-OsW-wR2DuvvBySL2gDqWaGS5wyEmxMfzQ', 'CLÁSSICO BRASA CHEESE SALADA', 'R$ 38,90', this)">
+<img alt="Clássico Brasa Salada" class="w-14 h-14 object-cover rounded-lg bg-black/40" src="https://lh3.googleusercontent.com/aida/ALJJyrACEzrlQgOyt47arMUd6PtQY08Ahj_wYybQOMujuR1LjPyMve8xdufIZKUeAFYU-NvDOxiqhvh3qArDJAKaKlTMcj-zKWEcH-bKUB0CnKQbz0Z5mHM0KWrvpkEzkwYU1j1P3MyHQGR5XVQuX9Wg48bEMzcA3qYHWpAWSGO4Rtt3qI0ryIifRKWRIZhU-TIrgMPiE4MBpdfu-OsW-wR2DuvvBySL2gDqWaGS5wyEmxMfzQ"/>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-bold text-white truncate">Clássico Brasa Salada</p>
+<p class="text-[11px] text-zinc-400">Tomate caqui e picles da casa</p>
+<p class="text-xs font-extrabold text-brand-amber mt-0.5">R$ 38,90</p>
+</div>
+</button>
+</div>
+<!-- Quick Delivery Tag -->
+<div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-400">
+<span class="flex items-center gap-1.5"><i class="fa-regular fa-clock text-brand-amber"></i> Tempo médio: 28-35 min</span>
+<span class="text-emerald-400 font-semibold">Entrega Express</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: PillarsSection -->
+<section class="py-20 bg-brand-charcoal border-y border-zinc-800/80 relative" data-purpose="our-secrets-pillars" id="pilares">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="text-xs font-bold tracking-[0.25em] text-brand-amber uppercase">Alquimia do Fogo</span>
+<h2 class="text-3xl sm:text-4xl font-black text-white mt-2 mb-4 tracking-tight">
+            NOSSOS 4 PILARES INEGOCIÁVEIS
+          </h2>
+<p class="text-zinc-400 text-sm leading-relaxed">
+            Não acreditamos em atalhos industriais. Cada hambúrguer é o resultado do domínio técnico sobre a brasa, carne nobre e paciência.
+          </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Pillar Card 1 -->
+<div class="p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800/90 hover:border-brand-amber/50 hover:-translate-y-1 transition-all duration-300 group">
+<div class="w-12 h-12 rounded-xl bg-brand-amber/10 border border-brand-amber/30 text-brand-amber flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-drumstick-bite"></i>
+</div>
+<span class="text-xs font-mono font-bold text-brand-amber uppercase tracking-wider">Blend de Raça</span>
+<h3 class="text-xl font-bold text-white mt-1 mb-2">180g de Angus Fresco</h3>
+<p class="text-xs text-zinc-400 leading-relaxed">
+              Equilíbrio exato entre peito e costela bovina fresca. Moída todos os dias às 16h para preservar a umidade e o colágeno da carne.
+            </p>
+</div>
+<!-- Pillar Card 2 -->
+<div class="p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800/90 hover:border-brand-amber/50 hover:-translate-y-1 transition-all duration-300 group">
+<div class="w-12 h-12 rounded-xl bg-brand-amber/10 border border-brand-amber/30 text-brand-amber flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-temperature-arrow-up"></i>
+</div>
+<span class="text-xs font-mono font-bold text-brand-amber uppercase tracking-wider">Reação de Maillard</span>
+<h3 class="text-xl font-bold text-white mt-1 mb-2">280°C na Chapa de Ferro</h3>
+<p class="text-xs text-zinc-400 leading-relaxed">
+              Alta condutividade térmica para prensagem milimétrica. O resultado é aquela crostinha rendada super caramelizada e suculência interna intacta.
+            </p>
+</div>
+<!-- Pillar Card 3 -->
+<div class="p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800/90 hover:border-brand-amber/50 hover:-translate-y-1 transition-all duration-300 group">
+<div class="w-12 h-12 rounded-xl bg-brand-amber/10 border border-brand-amber/30 text-brand-amber flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-bread-slice"></i>
+</div>
+<span class="text-xs font-mono font-bold text-brand-amber uppercase tracking-wider">Pão &amp; Fermentação</span>
+<h3 class="text-xl font-bold text-white mt-1 mb-2">Brioche Selado na Manteiga</h3>
+<p class="text-xs text-zinc-400 leading-relaxed">
+              Massa de fermentação natural de 36 horas com manteiga de garrafa. Acomoda os sucos da carne sem desmanchar até a última mordida.
+            </p>
+</div>
+<!-- Pillar Card 4 -->
+<div class="p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800/90 hover:border-brand-amber/50 hover:-translate-y-1 transition-all duration-300 group">
+<div class="w-12 h-12 rounded-xl bg-brand-amber/10 border border-brand-amber/30 text-brand-amber flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+<i class="fa-solid fa-smog"></i>
+</div>
+<span class="text-xs font-mono font-bold text-brand-amber uppercase tracking-wider">Pit Smoker Lenha</span>
+<h3 class="text-xl font-bold text-white mt-1 mb-2">Defumação em Macieira</h3>
+<p class="text-xs text-zinc-400 leading-relaxed">
+              Nosso bacon artesanal cura por 7 dias e defuma em lenha frutífera. Molhos autorais preparados do zero sem corantes ou espessantes.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: PillarsSection -->
+<!-- BEGIN: MenuSection -->
+<section class="py-24 bg-brand-obsidian relative" data-purpose="craft-burger-menu" id="cardapio">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Section Title & Filters -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+<div>
+<span class="text-xs font-bold tracking-[0.25em] text-brand-amber uppercase">Experiência Gastronômica</span>
+<h2 class="text-3xl sm:text-4xl font-black text-white mt-1">CARDÁPIO AUTORAL DO CHEF</h2>
+<p class="text-zinc-400 text-sm mt-2 max-w-xl">
+              Escolha seu hambúrguer ou corte especial defumado no pit smoker. Todos os itens acompanham maionese verde da casa.
+            </p>
+</div>
+<!-- Category filter buttons -->
+<div class="flex flex-wrap items-center gap-2" data-purpose="menu-filter-buttons" id="categoryFilters">
+<button class="menu-cat-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-amber text-black shadow-md" onclick="filterMenu('all', this)">
+              Todos
+            </button>
+<button class="menu-cat-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-zinc-700" onclick="filterMenu('smash', this)">
+              Smash Burgers
+            </button>
+<button class="menu-cat-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-zinc-700" onclick="filterMenu('defumados', this)">
+              Defumados
+            </button>
+<button class="menu-cat-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-zinc-700" onclick="filterMenu('acompanhamentos', this)">
+              Acompanhamentos
+            </button>
+<button class="menu-cat-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-zinc-700" onclick="filterMenu('bebidas', this)">
+              Cervejas &amp; Chopp
+            </button>
+</div>
+</div>
+<!-- Menu Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="menuGrid">
+<!-- Dish 1: Duplo Smash Trufado -->
+<div class="menu-item-card bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-5 flex flex-col justify-between hover:border-brand-amber/50 transition-all duration-300 group shadow-lg" data-category="smash">
+<div>
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-black/60 mb-5 flex items-center justify-center">
+<img alt="Duplo Smash Trufado" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ALJJyrDsGg1wEVEDIRoesPdhPFI7v_RoDlydlakB_fCGn-yenGEyTUcomUEva94GNa5637eorQ7Qlmk_V56aOoKwubbwBkUhdUvgCay7Mo3uS_wD6ZpIAc57hL2G6A87sXo-j2MGvn-2EIySTqmc1ozrimCg3GqtGsxRP4cIBJKgI26AMPfTqghLtHPamLLDAW89EzwNeJ0b_NArsT3q_rlkciLVTrp0jgu9owezX3Wy3lbrqA"/>
+<span class="absolute top-3 left-3 bg-brand-amber text-black text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md">
+                  Mais Pedido
+                </span>
+<span class="absolute bottom-3 right-3 bg-zinc-950/80 text-zinc-300 text-[11px] font-mono px-2 py-0.5 rounded border border-zinc-800 badge-blur">
+                  180g (2x 90g)
+                </span>
+</div>
+<h3 class="text-xl font-bold text-white group-hover:text-brand-amber transition-colors">Duplo Smash Trufado</h3>
+<p class="text-xs text-zinc-400 mt-2 line-clamp-3 leading-relaxed">
+                Dois smash burgers de Angus ultra prensados, queijo cheddar inglês derretido, tiras crocantes de bacon artesanal e aioli de trufas brancas no pão brioche amanteigado.
+              </p>
+</div>
+<div class="flex items-center justify-between pt-5 mt-5 border-t border-zinc-800">
+<div>
+<span class="text-[11px] text-zinc-500 block uppercase font-mono">Preço unitário</span>
+<span class="text-xl font-black text-brand-amber">R$ 44,90</span>
+</div>
+<button class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-brand-amber hover:text-black text-zinc-200 font-bold text-xs uppercase tracking-wider transition-colors inline-flex items-center gap-1.5" onclick="addToBag('Duplo Smash Trufado', 44.90)">
+<i class="fa-solid fa-plus"></i> Adicionar
+              </button>
+</div>
+</div>
+<!-- Dish 2: Brisket BBQ Smoked -->
+<div class="menu-item-card bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-5 flex flex-col justify-between hover:border-brand-amber/50 transition-all duration-300 group shadow-lg" data-category="defumados">
+<div>
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-black/60 mb-5 flex items-center justify-center">
+<img alt="Brisket Burger Defumado" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ALJJyrDH27BfnSEbr2SvLdQ1OsBUQviHWHk_jwYkFccNT26NAOtV6k2paTiRBOxjBWuxX4VRUjRwBI4G1CkzwE1Ap82TK7-Sn9tT_vd1vc1mK-JA6rLV_ORniwMrSIj1Lbpu_bHOrX7XYmENRU3oaSkF7l6lPmxogIMvKAsDGERJqy_RWwTjXZi1RuGFxBRfbuw0_4ifavjQynSThx7PEn5hYEdldPq3Gml9Q1dUNMcUwbUJsQ"/>
+<span class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md">
+                  12h Pit Smoke
+                </span>
+<span class="absolute bottom-3 right-3 bg-zinc-950/80 text-zinc-300 text-[11px] font-mono px-2 py-0.5 rounded border border-zinc-800 badge-blur">
+                  210g Total
+                </span>
+</div>
+<h3 class="text-xl font-bold text-white group-hover:text-brand-amber transition-colors">Smoked Brisket &amp; Onion</h3>
+<p class="text-xs text-zinc-400 mt-2 line-clamp-3 leading-relaxed">
+                Hambúrguer bovino grelhado coberto com generosa porção de peito bovino desfiado e defumado em lenha de macieira, barbecue rústico, anéis de cebola crocantes e jalapeños.
+              </p>
+</div>
+<div class="flex items-center justify-between pt-5 mt-5 border-t border-zinc-800">
+<div>
+<span class="text-[11px] text-zinc-500 block uppercase font-mono">Preço unitário</span>
+<span class="text-xl font-black text-brand-amber">R$ 48,90</span>
+</div>
+<button class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-brand-amber hover:text-black text-zinc-200 font-bold text-xs uppercase tracking-wider transition-colors inline-flex items-center gap-1.5" onclick="addToBag('Smoked Brisket &amp; Onion', 48.90)">
+<i class="fa-solid fa-plus"></i> Adicionar
+              </button>
+</div>
+</div>
+<!-- Dish 3: Clássico Brasa Salada -->
+<div class="menu-item-card bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-5 flex flex-col justify-between hover:border-brand-amber/50 transition-all duration-300 group shadow-lg" data-category="smash">
+<div>
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-black/60 mb-5 flex items-center justify-center">
+<img alt="Clássico Brasa Burger" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ALJJyrACEzrlQgOyt47arMUd6PtQY08Ahj_wYybQOMujuR1LjPyMve8xdufIZKUeAFYU-NvDOxiqhvh3qArDJAKaKlTMcj-zKWEcH-bKUB0CnKQbz0Z5mHM0KWrvpkEzkwYU1j1P3MyHQGR5XVQuX9Wg48bEMzcA3qYHWpAWSGO4Rtt3qI0ryIifRKWRIZhU-TIrgMPiE4MBpdfu-OsW-wR2DuvvBySL2gDqWaGS5wyEmxMfzQ"/>
+<span class="absolute top-3 left-3 bg-brand-olive text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md">
+                  Hortifruti Fresco
+                </span>
+<span class="absolute bottom-3 right-3 bg-zinc-950/80 text-zinc-300 text-[11px] font-mono px-2 py-0.5 rounded border border-zinc-800 badge-blur">
+                  160g
+                </span>
+</div>
+<h3 class="text-xl font-bold text-white group-hover:text-brand-amber transition-colors">Clássico Brasa Salad</h3>
+<p class="text-xs text-zinc-400 mt-2 line-clamp-3 leading-relaxed">
+                Smash duplo de Angus com alface Batavia crocante, fatia espessa de tomate caqui maduro, queijo americano cremoso cascateando e lâminas de picles artesanal agridoce de pepino.
+              </p>
+</div>
+<div class="flex items-center justify-between pt-5 mt-5 border-t border-zinc-800">
+<div>
+<span class="text-[11px] text-zinc-500 block uppercase font-mono">Preço unitário</span>
+<span class="text-xl font-black text-brand-amber">R$ 38,90</span>
+</div>
+<button class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-brand-amber hover:text-black text-zinc-200 font-bold text-xs uppercase tracking-wider transition-colors inline-flex items-center gap-1.5" onclick="addToBag('Clássico Brasa Salad', 38.90)">
+<i class="fa-solid fa-plus"></i> Adicionar
+              </button>
+</div>
+</div>
+<!-- Dish 4: Batatas Rústicas com Alecrim -->
+<div class="menu-item-card bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-5 flex flex-col justify-between hover:border-brand-amber/50 transition-all duration-300 group shadow-lg" data-category="acompanhamentos">
+<div>
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-zinc-800/80 mb-5 flex items-center justify-center p-6">
+<!-- Illustrated Artful Side Dish Placeholder -->
+<div class="w-full h-full rounded-lg bg-gradient-to-br from-amber-900/30 to-zinc-950 border border-zinc-700/50 flex flex-col items-center justify-center text-center p-4">
+<i class="fa-solid fa-bowl-food text-5xl text-brand-amber/80 mb-3"></i>
+<span class="text-xs font-bold text-zinc-300">Batata Asterix com Casca</span>
+</div>
+<span class="absolute bottom-3 right-3 bg-zinc-950/80 text-zinc-300 text-[11px] font-mono px-2 py-0.5 rounded border border-zinc-800 badge-blur">
+                  320g Porção
+                </span>
+</div>
+<h3 class="text-xl font-bold text-white group-hover:text-brand-amber transition-colors">Batata Rústica ao Alecrim &amp; Páprica</h3>
+<p class="text-xs text-zinc-400 mt-2 line-clamp-3 leading-relaxed">
+                Corte rústico artesanal frito em duas temperaturas para casca crocante e miolo aveludado. Finalizada com flor de sal, alecrim fresco e páprica defumada espanhola.
+              </p>
+</div>
+<div class="flex items-center justify-between pt-5 mt-5 border-t border-zinc-800">
+<div>
+<span class="text-[11px] text-zinc-500 block uppercase font-mono">Preço unitário</span>
+<span class="text-xl font-black text-brand-amber">R$ 24,90</span>
+</div>
+<button class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-brand-amber hover:text-black text-zinc-200 font-bold text-xs uppercase tracking-wider transition-colors inline-flex items-center gap-1.5" onclick="addToBag('Batata Rústica ao Alecrim', 24.90)">
+<i class="fa-solid fa-plus"></i> Adicionar
+              </button>
+</div>
+</div>
+<!-- Dish 5: Coxinhas de Brisket Defumado -->
+<div class="menu-item-card bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-5 flex flex-col justify-between hover:border-brand-amber/50 transition-all duration-300 group shadow-lg" data-category="acompanhamentos">
+<div>
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-zinc-800/80 mb-5 flex items-center justify-center p-6">
+<div class="w-full h-full rounded-lg bg-gradient-to-br from-amber-900/30 to-zinc-950 border border-zinc-700/50 flex flex-col items-center justify-center text-center p-4">
+<i class="fa-solid fa-fire-burner text-5xl text-brand-amber/80 mb-3"></i>
+<span class="text-xs font-bold text-zinc-300">Sem Massa • 100% Recheio</span>
+</div>
+<span class="absolute bottom-3 right-3 bg-zinc-950/80 text-zinc-300 text-[11px] font-mono px-2 py-0.5 rounded border border-zinc-800 badge-blur">
+                  6 Unidades
+                </span>
+</div>
+<h3 class="text-xl font-bold text-white group-hover:text-brand-amber transition-colors">Coxinhas de Brisket Defumado</h3>
+<p class="text-xs text-zinc-400 mt-2 line-clamp-3 leading-relaxed">
+                6 mini coxinhas sem massa, feitas exclusivamente com carne de peito bovino defumada por 12 horas e queijo cremoso empanadas em farinha Panko ultra crocante.
+              </p>
+</div>
+<div class="flex items-center justify-between pt-5 mt-5 border-t border-zinc-800">
+<div>
+<span class="text-[11px] text-zinc-500 block uppercase font-mono">Preço unitário</span>
+<span class="text-xl font-black text-brand-amber">R$ 29,90</span>
+</div>
+<button class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-brand-amber hover:text-black text-zinc-200 font-bold text-xs uppercase tracking-wider transition-colors inline-flex items-center gap-1.5" onclick="addToBag('Coxinhas de Brisket (6 un)', 29.90)">
+<i class="fa-solid fa-plus"></i> Adicionar
+              </button>
+</div>
+</div>
+<!-- Dish 6: Chopp IPA Artesanal -->
+<div class="menu-item-card bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-5 flex flex-col justify-between hover:border-brand-amber/50 transition-all duration-300 group shadow-lg" data-category="bebidas">
+<div>
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-zinc-800/80 mb-5 flex items-center justify-center p-6">
+<div class="w-full h-full rounded-lg bg-gradient-to-br from-amber-900/30 to-zinc-950 border border-zinc-700/50 flex flex-col items-center justify-center text-center p-4">
+<i class="fa-solid fa-beer-mug-empty text-5xl text-brand-amber/80 mb-3"></i>
+<span class="text-xs font-bold text-zinc-300">Torneira Fresca 0°C</span>
+</div>
+<span class="absolute bottom-3 right-3 bg-zinc-950/80 text-zinc-300 text-[11px] font-mono px-2 py-0.5 rounded border border-zinc-800 badge-blur">
+                  500ml Growler/Copo
+                </span>
+</div>
+<h3 class="text-xl font-bold text-white group-hover:text-brand-amber transition-colors">Chopp American IPA Artesanal</h3>
+<p class="text-xs text-zinc-400 mt-2 line-clamp-3 leading-relaxed">
+                Cerveja viva com duplo dry hopping de lúpulos Citra e Mosaic. Notas cítricas intensas de maracujá e pinho que cortam perfeitamente a gordura da carne e do queijo.
+              </p>
+</div>
+<div class="flex items-center justify-between pt-5 mt-5 border-t border-zinc-800">
+<div>
+<span class="text-[11px] text-zinc-500 block uppercase font-mono">Preço unitário</span>
+<span class="text-xl font-black text-brand-amber">R$ 22,00</span>
+</div>
+<button class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-brand-amber hover:text-black text-zinc-200 font-bold text-xs uppercase tracking-wider transition-colors inline-flex items-center gap-1.5" onclick="addToBag('Chopp American IPA 500ml', 22.00)">
+<i class="fa-solid fa-plus"></i> Adicionar
+              </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: MenuSection -->
+<!-- BEGIN: TestimonialsSection -->
+<section class="py-20 bg-brand-charcoal border-t border-zinc-800 relative" data-purpose="social-proof-testimonials" id="avaliacoes">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Founder Quote & Manifesto -->
+<div class="mb-16 p-8 lg:p-12 rounded-3xl bg-gradient-to-r from-zinc-900 via-zinc-900 to-black border border-zinc-800 relative overflow-hidden">
+<div class="max-w-3xl relative z-10">
+<span class="text-xs font-mono uppercase text-brand-amber tracking-widest block mb-3">Manifesto do Pitmaster</span>
+<blockquote class="text-xl lg:text-2xl font-semibold text-zinc-100 italic leading-snug">
+              "Um hambúrguer de verdade não precisa de truques ou aditivos químicos. Ele precisa de calor violento, ponto correto, gordura de qualidade e fumaça de madeira nobre. Quando o cliente morde, ele entende a diferença."
+            </blockquote>
+<div class="mt-6 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-brand-amber/20 border border-brand-amber/40 flex items-center justify-center font-black text-brand-amber text-lg">
+                BP
+              </div>
+<div>
+<p class="text-sm font-bold text-white">Chef Rodrigo Sampaio</p>
+<p class="text-xs text-zinc-400">Fundador &amp; Mestre Churrasqueiro da Brasa Pura</p>
+</div>
+</div>
+</div>
+<!-- Watermark icon in background -->
+<i class="fa-solid fa-quote-right text-[160px] text-zinc-800/20 absolute -right-6 -bottom-10 pointer-events-none"></i>
+</div>
+<!-- Verified Reviews Header -->
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="text-2xl font-bold text-white">Voz de quem já provou</h3>
+<p class="text-xs text-zinc-400 mt-1">Classificação média 4.9 baseada em mais de 1.420 avaliações no Google</p>
+</div>
+<div class="flex items-center gap-2 text-brand-amber">
+<i class="fa-brands fa-google text-lg"></i>
+<span class="text-sm font-bold text-white">4.9 / 5.0</span>
+</div>
+</div>
+<!-- Reviews Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800/80">
+<div class="flex items-center gap-1 text-brand-amber text-xs mb-3">
+<i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+</div>
+<p class="text-xs text-zinc-300 leading-relaxed mb-4">
+              "A crosta do smash burger é inacreditável. O pão chega quentinho e sequinho, sem ficar empapado. Melhor hambúrguer que comi em São Paulo nos últimos anos!"
+            </p>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center text-xs font-bold text-zinc-300">
+                MG
+              </div>
+<div>
+<p class="text-xs font-bold text-white">Marcelo Guimarães</p>
+<span class="text-[10px] text-zinc-500">Cliente Verificado • Pedido via Delivery</span>
+</div>
+</div>
+</div>
+<div class="p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800/80">
+<div class="flex items-center gap-1 text-brand-amber text-xs mb-3">
+<i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+</div>
+<p class="text-xs text-zinc-300 leading-relaxed mb-4">
+              "O Brisket Defumado com as onion rings é uma obra de arte. Você sente o aroma da defumação de longe. As coxinhas de brisket também são obrigatórias!"
+            </p>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center text-xs font-bold text-zinc-300">
+                CL
+              </div>
+<div>
+<p class="text-xs font-bold text-white">Camila Lima</p>
+<span class="text-[10px] text-zinc-500">Local Guide • Google Reviews</span>
+</div>
+</div>
+</div>
+<div class="p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800/80">
+<div class="flex items-center gap-1 text-brand-amber text-xs mb-3">
+<i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+</div>
+<p class="text-xs text-zinc-300 leading-relaxed mb-4">
+              "Entrega super rápida em 25 minutos. A batata rústica ainda veio super crocante e a maionese verde é espetacular. Ganharam um cliente fiel com certeza."
+            </p>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center text-xs font-bold text-zinc-300">
+                FA
+              </div>
+<div>
+<p class="text-xs font-bold text-white">Felipe Albuquerque</p>
+<span class="text-[10px] text-zinc-500">Cliente Verificado • Pedido no Balcão</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: TestimonialsSection -->
+</main>
+<!-- BEGIN: OrderDrawerModal -->
+<aside class="fixed inset-y-0 right-0 w-full sm:w-96 bg-zinc-950 border-l border-zinc-800 z-50 transform translate-x-full transition-transform duration-300 shadow-2xl flex flex-col" data-purpose="shopping-bag-drawer" id="bagDrawer">
+<!-- Bag Header -->
+<div class="p-5 border-b border-zinc-800 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<i class="fa-solid fa-bag-shopping text-brand-amber"></i>
+<h3 class="font-bold text-white text-base">Sua Sacola Brasa Pura</h3>
+</div>
+<button aria-label="Fechar Sacola" class="text-zinc-400 hover:text-white p-1" id="closeBagBtn">
+<i class="fa-solid fa-xmark text-lg"></i>
+</button>
+</div>
+<!-- Bag Order Items List -->
+<div class="flex-1 overflow-y-auto p-5 space-y-4" id="bagItemList">
+<!-- Default Item 1 -->
+<div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800/80 flex items-center justify-between">
+<div>
+<h4 class="text-xs font-bold text-white">Duplo Smash Trufado</h4>
+<p class="text-[11px] text-zinc-400">Ponto: Ao ponto da casa</p>
+<span class="text-xs font-black text-brand-amber">R$ 44,90</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs text-zinc-300 font-mono">1x</span>
+<button class="text-zinc-500 hover:text-red-400 text-xs p-1" title="Remover"><i class="fa-solid fa-trash-can"></i></button>
+</div>
+</div>
+<!-- Default Item 2 -->
+<div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800/80 flex items-center justify-between">
+<div>
+<h4 class="text-xs font-bold text-white">Batata Rústica ao Alecrim</h4>
+<p class="text-[11px] text-zinc-400">Molho verde extra incluso</p>
+<span class="text-xs font-black text-brand-amber">R$ 24,90</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs text-zinc-300 font-mono">1x</span>
+<button class="text-zinc-500 hover:text-red-400 text-xs p-1" title="Remover"><i class="fa-solid fa-trash-can"></i></button>
+</div>
+</div>
+</div>
+<!-- Delivery Option & Subtotal -->
+<div class="p-5 border-t border-zinc-800 bg-zinc-900/60">
+<div class="space-y-2 mb-4 text-xs">
+<div class="flex justify-between text-zinc-400">
+<span>Subtotal dos itens</span>
+<span class="font-mono text-zinc-200" id="bagSubtotal">R$ 69,80</span>
+</div>
+<div class="flex justify-between text-zinc-400">
+<span>Taxa de Entrega (Região Central)</span>
+<span class="font-mono text-emerald-400">Grátis</span>
+</div>
+<div class="flex justify-between text-sm font-bold text-white pt-2 border-t border-zinc-800">
+<span>Total Estimado</span>
+<span class="text-brand-amber font-mono text-base" id="bagTotal">R$ 69,80</span>
+</div>
+</div>
+<button class="w-full py-3.5 rounded-xl bg-brand-amber hover:bg-amber-400 text-black font-extrabold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-brand-amber/20" onclick="checkoutViaWhatsApp()">
+<i class="fa-brands fa-whatsapp text-base"></i>
+        Finalizar Pedido no WhatsApp
+      </button>
+<p class="text-[10px] text-center text-zinc-500 mt-2">Você será redirecionado para confirmar endereço e forma de pagamento.</p>
+</div>
+</aside>
+<!-- Backdrop for drawer -->
+<div class="fixed inset-0 bg-black/70 z-40 hidden badge-blur" id="drawerBackdrop"></div>
+<!-- END: OrderDrawerModal -->
+<!-- BEGIN: FooterSection -->
+<footer class="bg-black border-t border-zinc-900 text-zinc-400 pt-16 pb-12" data-purpose="site-footer" id="contato">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-zinc-800/80">
+<!-- Brand Summary -->
+<div class="space-y-4">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-brand-amber flex items-center justify-center text-black font-bold">
+<i class="fa-solid fa-fire text-sm"></i>
+</div>
+<span class="font-display text-xl font-bold tracking-wider text-white">BRASA PURA</span>
+</div>
+<p class="text-xs text-zinc-400 leading-relaxed">
+            Hambúrgueres artesanais forjados a 280°C na chapa de ferro e cortes nobres maturados e defumados em macieira. Sabor sem atalhos.
+          </p>
+<div class="flex items-center gap-3 pt-2 text-zinc-300">
+<a aria-label="Instagram" class="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:text-brand-amber hover:border-brand-amber transition-colors" href="https://instagram.com" target="_blank">
+<i class="fa-brands fa-instagram text-xs"></i>
+</a>
+<a aria-label="WhatsApp" class="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:text-brand-amber hover:border-brand-amber transition-colors" href="https://whatsapp.com" target="_blank">
+<i class="fa-brands fa-whatsapp text-xs"></i>
+</a>
+<a aria-label="Facebook" class="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:text-brand-amber hover:border-brand-amber transition-colors" href="https://facebook.com" target="_blank">
+<i class="fa-brands fa-facebook-f text-xs"></i>
+</a>
+</div>
+</div>
+<!-- Hours of Operation -->
+<div>
+<h4 class="text-xs font-bold uppercase tracking-widest text-white mb-4">Horários da Chapa</h4>
+<ul class="text-xs space-y-2.5">
+<li class="flex justify-between">
+<span class="text-zinc-400">Terça a Quinta:</span>
+<span class="text-zinc-200 font-medium">18h às 23h30</span>
+</li>
+<li class="flex justify-between">
+<span class="text-zinc-400">Sexta e Sábado:</span>
+<span class="text-brand-amber font-medium">18h às 00h30</span>
+</li>
+<li class="flex justify-between">
+<span class="text-zinc-400">Domingo:</span>
+<span class="text-zinc-200 font-medium">18h às 23h00</span>
+</li>
+<li class="flex justify-between text-zinc-500">
+<span>Segunda-feira:</span>
+<span>Descanso da Brasa</span>
+</li>
+</ul>
+</div>
+<!-- Location and Contact -->
+<div>
+<h4 class="text-xs font-bold uppercase tracking-widest text-white mb-4">Loja Física &amp; Cozinha</h4>
+<address class="not-italic text-xs space-y-2 text-zinc-400">
+<p class="flex items-start gap-2">
+<i class="fa-solid fa-location-dot text-brand-amber mt-0.5"></i>
+<span>Rua dos Pinheiros, 1420 — Pinheiros, São Paulo - SP</span>
+</p>
+<p class="flex items-center gap-2">
+<i class="fa-solid fa-phone text-brand-amber"></i>
+<span>(11) 99404-0599 / (11) 3042-8811</span>
+</p>
+<p class="flex items-center gap-2">
+<i class="fa-solid fa-envelope text-brand-amber"></i>
+<span>contato@brasapura.com.br</span>
+</p>
+</address>
+</div>
+<!-- VIP Club / Newsletter -->
+<div>
+<h4 class="text-xs font-bold uppercase tracking-widest text-white mb-4">Clube Brasa VIP</h4>
+<p class="text-xs text-zinc-400 mb-3">Receba convites de degustação e 10% OFF no seu primeiro pedido online.</p>
+<form class="space-y-2" onsubmit="handleNewsletter(event)">
+<div class="relative">
+<input class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-brand-amber" placeholder="Seu melhor e-mail..." required="" type="email"/>
+</div>
+<button class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-brand-amber hover:text-black text-xs font-bold uppercase tracking-wider text-white transition-colors" type="submit">
+              Garantir 10% OFF
+            </button>
+</form>
+</div>
+</div>
+<!-- Legal Disclaimer & Bottom Credits -->
+<div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-zinc-400">
+<p>© 2025 BRASA PURA Hamburgueria &amp; Defumados LTDA. Todos os direitos reservados. CNPJ: 42.189.330/0001-90.</p>
+<div class="flex items-center gap-6">
+<a class="hover:text-zinc-200 transition-colors" href="#">Política de Privacidade</a>
+<a class="hover:text-zinc-200 transition-colors" href="#">Termos de Atendimento</a>
+<a class="hover:text-zinc-200 transition-colors" href="#">Alérgicos &amp; Tabela Nutricional</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- END: FooterSection -->
+<!-- BEGIN: InteractiveScripts -->
+<!-- Hero Section Interactive Burger Switcher -->
+<script data-purpose="hero-switcher">
+    function selectHeroBurger(imgSrc, title, price, clickedElement) {
+      // Update image, title and price
+      const heroImg = document.getElementById('heroBurgerImg');
+      const heroTitle = document.getElementById('heroBurgerTitle');
+      const heroPrice = document.getElementById('heroBurgerPrice');
+      
+      // Fade out effect
+      heroImg.classList.add('opacity-0', 'scale-95');
+      
+      setTimeout(() => {
+        heroImg.src = imgSrc;
+        heroTitle.textContent = title;
+        heroPrice.textContent = price;
+        heroImg.classList.remove('opacity-0', 'scale-95');
+      }, 150);
+
+      // Reset style of all thumbnail buttons
+      const buttons = document.querySelectorAll('.hero-thumb-btn');
+      buttons.forEach(btn => {
+        btn.classList.remove('border-brand-amber', 'bg-zinc-800/90');
+        btn.classList.add('border-zinc-800', 'bg-zinc-950/60');
+      });
+
+      // Highlight selected button
+      clickedElement.classList.remove('border-zinc-800', 'bg-zinc-950/60');
+      clickedElement.classList.add('border-brand-amber', 'bg-zinc-800/90');
+    }
+  </script>
+<!-- Menu Category Filter Script -->
+<script data-purpose="menu-filter">
+    function filterMenu(category, clickedBtn) {
+      const cards = document.querySelectorAll('.menu-item-card');
+      const buttons = document.querySelectorAll('.menu-cat-btn');
+
+      // Update active button state
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-brand-amber', 'text-black', 'shadow-md');
+        btn.classList.add('bg-zinc-900', 'border', 'border-zinc-800', 'text-zinc-300');
+      });
+
+      clickedBtn.classList.remove('bg-zinc-900', 'border', 'border-zinc-800', 'text-zinc-300');
+      clickedBtn.classList.add('bg-brand-amber', 'text-black', 'shadow-md');
+
+      // Filter grid cards
+      cards.forEach(card => {
+        const cardCategory = card.getAttribute('data-category');
+        if (category === 'all' || cardCategory === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+<!-- Shopping Bag Modal & Interactions Script -->
+<script data-purpose="shopping-bag-functionality">
+    const openBagBtn = document.getElementById('openBagBtn');
+    const closeBagBtn = document.getElementById('closeBagBtn');
+    const bagDrawer = document.getElementById('bagDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const bagCounter = document.getElementById('bagCounter');
+    let itemCount = 2;
+
+    function openDrawer() {
+      bagDrawer.classList.remove('translate-x-full');
+      drawerBackdrop.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      bagDrawer.classList.add('translate-x-full');
+      drawerBackdrop.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    openBagBtn.addEventListener('click', openDrawer);
+    closeBagBtn.addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+
+    function addToBag(itemName, itemPrice) {
+      itemCount++;
+      bagCounter.textContent = itemCount;
+      
+      const bagItemList = document.getElementById('bagItemList');
+      const newItem = document.createElement('div');
+      newItem.className = 'p-3 rounded-xl bg-zinc-900 border border-zinc-800/80 flex items-center justify-between animate-pulse';
+      newItem.innerHTML = `
+        <div>
+          <h4 class="text-xs font-bold text-white">${itemName}</h4>
+          <p class="text-[11px] text-zinc-400">Adicionado agora</p>
+          <span class="text-xs font-black text-brand-amber">R$ ${itemPrice.toFixed(2).replace('.', ',')}</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-zinc-300 font-mono">1x</span>
+          <button class="text-zinc-500 hover:text-red-400 text-xs p-1" onclick="this.parentElement.parentElement.remove();"><i class="fa-solid fa-trash-can"></i></button>
+        </div>
+      `;
+      bagItemList.appendChild(newItem);
+      setTimeout(() => newItem.classList.remove('animate-pulse'), 400);
+
+      // Open drawer to give feedback
+      openDrawer();
+    }
+
+    function checkoutViaWhatsApp() {
+      const phone = "5511994040599";
+      const message = encodeURIComponent("Olá Brasa Pura! Gostaria de finalizar meu pedido do cardápio online com entrega express.");
+      window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+    }
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      alert('Cupom de 10% OFF aplicado! Use BRASA10 na finalização do seu pedido no WhatsApp.');
+      e.target.reset();
+    }
+  </script>
+<!-- END: InteractiveScripts -->
+</body></html>

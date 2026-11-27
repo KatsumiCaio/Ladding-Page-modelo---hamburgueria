@@ -1,0 +1,6 @@
+{
+  "name": "BRASA PURA — Hamburgueria & Defumados Artesanais",
+  "description": "Hamburgueria artesanal e defumados no pit smoker a lenha de macieira em São Paulo. Cardápio autoral do chef com pedidos online e entrega express.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

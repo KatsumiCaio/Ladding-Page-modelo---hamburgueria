@@ -1,0 +1,228 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { useEffect, useState } from 'react';
+import { BagDrawer } from './components/BagDrawer';
+import { DishDetailModal } from './components/DishDetailModal';
+import { Footer } from './components/Footer';
+import { HeroSection } from './components/HeroSection';
+import { InfoModal } from './components/InfoModal';
+import { MenuSection } from './components/MenuSection';
+import { Navbar } from './components/Navbar';
+import { PillarsSection } from './components/PillarsSection';
+import { TestimonialsSection } from './components/TestimonialsSection';
+import { MENU_ITEMS } from './data/menuData';
+import type {
+  AddonOption,
+  CartItem,
+  DonenessOption,
+  InfoModalType,
+  MenuCategory,
+  MenuItem,
+} from './types/order';
+
+const STORAGE_KEY = 'brasa_pura_bag_v1';
+
+function createInitialBag(): CartItem[] {
+  const smash = MENU_ITEMS.find((i) => i.id === 'duplo-smash-trufado');
+  const fries = MENU_ITEMS.find((i) => i.id === 'batata-rustica-alecrim');
+
+  const initial: CartItem[] = [];
+  if (smash) {
+    initial.push({
+      cartKey: `${smash.id}__Ao ponto da casa__`,
+      itemId: smash.id,
+      name: smash.name,
+      unitPrice: smash.price,
+      quantity: 1,
+      image: smash.image,
+      doneness: 'Ao ponto da casa',
+      addons: [],
+    });
+  }
+  if (fries) {
+    initial.push({
+      cartKey: `${fries.id}____`,
+      itemId: fries.id,
+      name: fries.name,
+      unitPrice: fries.price,
+      quantity: 1,
+      image: fries.image,
+      addons: [],
+      notes: 'Maionese verde extra inclusa',
+    });
+  }
+  return initial;
+}
+
+export default function App() {
+  const [bagItems, setBagItems] = useState<CartItem[]>(() => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as CartItem[];
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // Ignore storage read errors
+    }
+    return createInitialBag();
+  });
+
+  const [isBagOpen, setIsBagOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<MenuCategory>('all');
+  const [selectedDish, setSelectedDish] = useState<MenuItem | null>(null);
+  const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
+  const [infoModal, setInfoModal] = useState<InfoModalType>(null);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(bagItems));
+    } catch {
+      // Ignore storage write errors
+    }
+  }, [bagItems]);
+
+  const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
+
+  function addItemToBag({
+    item,
+    quantity,
+    doneness,
+    addons,
+    notes,
+  }: {
+    item: MenuItem;
+    quantity: number;
+    doneness?: DonenessOption;
+    addons: AddonOption[];
+    notes: string;
+  }) {
+    const addonKey = addons
+      .map((a) => a.id)
+      .sort()
+      .join(',');
+    const cartKey = `${item.id}__${doneness ?? ''}__${addonKey}__${notes}`;
+
+    setBagItems((prev) => {
+      const existing = prev.find((entry) => entry.cartKey === cartKey);
+      if (existing) {
+        return prev.map((entry) =>
+          entry.cartKey === cartKey
+            ? { ...entry, quantity: entry.quantity + quantity }
+            : entry
+        );
+      }
+      return [
+        ...prev,
+        {
+          cartKey,
+          itemId: item.id,
+          name: item.name,
+          unitPrice: item.price,
+          quantity,
+          image: item.image,
+          doneness,
+          addons,
+          notes: notes || undefined,
+        },
+      ];
+    });
+
+    setIsBagOpen(true);
+  }
+
+  function handleQuickAdd(item: MenuItem) {
+    addItemToBag({
+      item,
+      quantity: 1,
+      doneness: item.customizableDoneness ? 'Ao ponto da casa' : undefined,
+      addons: [],
+      notes: '',
+    });
+  }
+
+  function handleUpdateQuantity(cartKey: string, delta: number) {
+    setBagItems((prev) =>
+      prev
+        .map((entry) =>
+          entry.cartKey === cartKey
+            ? { ...entry, quantity: entry.quantity + delta }
+            : entry
+        )
+        .filter((entry) => entry.quantity > 0)
+    );
+  }
+
+  function handleRemoveItem(cartKey: string) {
+    setBagItems((prev) => prev.filter((entry) => entry.cartKey !== cartKey));
+  }
+
+  function handleClearBag() {
+    setBagItems([]);
+    setAppliedCoupon(null);
+  }
+
+  function handleApplyCoupon(code: string): boolean {
+    if (code.trim().toUpperCase() === 'BRASA10') {
+      setAppliedCoupon('BRASA10');
+      return true;
+    }
+    return false;
+  }
+
+  function handleApplyVipCoupon() {
+    setAppliedCoupon('BRASA10');
+    setIsBagOpen(true);
+  }
+
+  return (
+    <div className="min-h-screen bg-brand-obsidian text-zinc-100 flex flex-col">
+      <Navbar bagCount={bagCount} onOpenBag={() => setIsBagOpen(true)} />
+
+      <main className="flex-1">
+        <HeroSection
+          menuItems={MENU_ITEMS}
+          onQuickAdd={handleQuickAdd}
+          onSelectDish={setSelectedDish}
+        />
+        <PillarsSection />
+        <MenuSection
+          items={MENU_ITEMS}
+          activeCategory={activeCategory}
+          onCategoryChange={setActiveCategory}
+          onQuickAdd={handleQuickAdd}
+          onSelectDish={setSelectedDish}
+        />
+        <TestimonialsSection />
+      </main>
+
+      <Footer
+        onApplyVipCoupon={handleApplyVipCoupon}
+        onOpenInfoModal={setInfoModal}
+      />
+
+      <DishDetailModal
+        item={selectedDish}
+        onClose={() => setSelectedDish(null)}
+        onConfirmAdd={addItemToBag}
+      />
+
+      <BagDrawer
+        isOpen={isBagOpen}
+        items={bagItems}
+        appliedCoupon={appliedCoupon}
+        onApplyCoupon={handleApplyCoupon}
+        onRemoveCoupon={() => setAppliedCoupon(null)}
+        onClose={() => setIsBagOpen(false)}
+        onUpdateQuantity={handleUpdateQuantity}
+        onRemoveItem={handleRemoveItem}
+        onClearBag={handleClearBag}
+      />
+
+      <InfoModal type={infoModal} onClose={() => setInfoModal(null)} />
+    </div>
+  );
+}
