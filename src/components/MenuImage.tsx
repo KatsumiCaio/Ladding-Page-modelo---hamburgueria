@@ -15,6 +15,7 @@ export function MenuImage({
   fallbackLabel,
 }: MenuImageProps) {
   const [hasError, setHasError] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   if (hasError || !src) {
     return (
@@ -32,12 +33,25 @@ export function MenuImage({
   }
 
   return (
-    <img
-      src={src}
-      alt={alt}
-      referrerPolicy="no-referrer"
-      className={className}
-      onError={() => setHasError(true)}
-    />
+    <div className="relative w-full h-full overflow-hidden">
+      {isLoading && (
+        <div className="absolute inset-0 bg-zinc-800/80 animate-pulse flex items-center justify-center">
+          <Flame className="w-6 h-6 text-zinc-600 animate-bounce" />
+        </div>
+      )}
+      <img
+        src={src}
+        alt={alt}
+        referrerPolicy="no-referrer"
+        className={`${className} transition-opacity duration-300 ${
+          isLoading ? 'opacity-0' : 'opacity-100'
+        }`}
+        onLoad={() => setIsLoading(false)}
+        onError={() => {
+          setIsLoading(false);
+          setHasError(true);
+        }}
+      />
+    </div>
   );
 }

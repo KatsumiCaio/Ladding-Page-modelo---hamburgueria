@@ -1,8 +1,10 @@
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Plus, SlidersHorizontal } from 'lucide-react';
 import { formatBRL } from '../data/menuData';
 import type { MenuCategory, MenuItem } from '../types/order';
 import { MenuImage } from './MenuImage';
+import { SkeletonCard } from './Skeleton';
 
 interface MenuSectionProps {
   items: MenuItem[];
@@ -27,6 +29,17 @@ export function MenuSection({
   onQuickAdd,
   onSelectDish,
 }: MenuSectionProps) {
+  const [isLoading, setIsLoading] = useState(false);
+
+  function handleCategoryClick(category: MenuCategory) {
+    if (category === activeCategory) return;
+    setIsLoading(true);
+    onCategoryChange(category);
+    window.setTimeout(() => {
+      setIsLoading(false);
+    }, 280);
+  }
+
   const filteredItems =
     activeCategory === 'all'
       ? items
@@ -69,7 +82,7 @@ export function MenuSection({
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => onCategoryChange(category.id)}
+                  onClick={() => handleCategoryClick(category.id)}
                   className={`px-3.5 py-2 rounded-lg text-xs font-bold tracking-wide transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber cursor-pointer ${
                     isActive
                       ? 'bg-brand-amber text-black shadow-sm'
@@ -83,15 +96,21 @@ export function MenuSection({
           </div>
         </motion.div>
 
-        {/* Menu Grid */}
-        {filteredItems.length === 0 ? (
+        {/* Menu Grid or Skeletons */}
+        {isLoading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            {Array.from({ length: 3 }).map((_, idx) => (
+              <SkeletonCard key={idx} />
+            ))}
+          </div>
+        ) : filteredItems.length === 0 ? (
           <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-12 text-center">
             <p className="text-sm text-zinc-300 font-medium">
               Nenhum item disponível nesta categoria no momento.
             </p>
             <button
               type="button"
-              onClick={() => onCategoryChange('all')}
+              onClick={() => handleCategoryClick('all')}
               className="mt-4 px-4 py-2 rounded-lg bg-brand-amber text-black text-xs font-bold uppercase tracking-wider cursor-pointer"
             >
               Ver Todo o Cardápio
