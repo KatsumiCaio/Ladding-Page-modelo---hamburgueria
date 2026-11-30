@@ -1,8 +1,16 @@
 import { motion } from 'framer-motion';
-import { Star } from 'lucide-react';
-import { REVIEWS } from '../data/menuData';
+import { MessageSquarePlus, Star } from 'lucide-react';
+import type { ReviewItem } from '../types/order';
 
-export function TestimonialsSection() {
+interface TestimonialsSectionProps {
+  reviews: ReviewItem[];
+  onOpenReviewModal: () => void;
+}
+
+export function TestimonialsSection({
+  reviews,
+  onOpenReviewModal,
+}: TestimonialsSectionProps) {
   return (
     <section
       id="avaliacoes"
@@ -43,7 +51,7 @@ export function TestimonialsSection() {
           </div>
         </motion.div>
 
-        {/* Verified Reviews Header */}
+        {/* Verified Reviews Header & Submit Button */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -56,26 +64,37 @@ export function TestimonialsSection() {
               Voz de quem já provou
             </h2>
             <p className="text-xs sm:text-sm text-zinc-400 mt-1">
-              Classificação média 4.9 baseada em mais de 1.420 avaliações no
+              Classificação média 4.9 baseada em mais de {1420 + reviews.length} avaliações no
               Google
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-brand-amber">
-            <div className="flex items-center gap-0.5" aria-hidden="true">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-current" />
-              ))}
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={onOpenReviewModal}
+              className="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 hover:text-white font-bold text-xs uppercase tracking-wider transition-colors inline-flex items-center gap-2 cursor-pointer shadow-md"
+            >
+              <MessageSquarePlus className="w-4 h-4 text-brand-amber" />
+              Deixar Avaliação
+            </button>
+
+            <div className="hidden md:flex items-center gap-2 text-brand-amber">
+              <div className="flex items-center gap-0.5" aria-hidden="true">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-current" />
+                ))}
+              </div>
+              <span className="text-sm font-bold text-white tabular-nums">
+                4.9 / 5.0
+              </span>
             </div>
-            <span className="text-sm font-bold text-white tabular-nums">
-              4.9 / 5.0
-            </span>
           </div>
         </motion.div>
 
         {/* Reviews Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {REVIEWS.map((review, idx) => (
+          {reviews.map((review, idx) => (
             <motion.article
               key={review.id}
               initial={{ opacity: 0, y: 30 }}
@@ -89,8 +108,8 @@ export function TestimonialsSection() {
                   className="flex items-center gap-1 text-brand-amber mb-3"
                   aria-label={`${review.rating} de 5 estrelas`}
                 >
-                  {Array.from({ length: review.rating }).map((_, idx) => (
-                    <Star key={idx} className="w-3.5 h-3.5 fill-current" />
+                  {Array.from({ length: review.rating }).map((_, i) => (
+                    <Star key={i} className="w-3.5 h-3.5 fill-current" />
                   ))}
                 </div>
                 <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-5">

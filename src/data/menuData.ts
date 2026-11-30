@@ -195,3 +195,27 @@ export function formatBRL(value: number): string {
     currency: 'BRL',
   });
 }
+
+export function getStoreStatus(): { isOpen: boolean; label: string } {
+  const now = new Date();
+  const day = now.getDay();
+  const hour = now.getHours() + now.getMinutes() / 60;
+
+  if (day === 1) {
+    return { isOpen: false, label: 'Descanso da Brasa (Fechado)' };
+  }
+  // 18h às 23:30 (ou 00:30 sex/sab)
+  if (day >= 2 && day <= 4) {
+    const open = hour >= 18 && hour <= 23.5;
+    return { isOpen: open, label: open ? 'Chapa Acesa Agora' : 'Cozinha Fechada' };
+  }
+  if (day === 5 || day === 6) {
+    const open = hour >= 18 || hour <= 0.5;
+    return { isOpen: open, label: open ? 'Chapa Acesa Agora' : 'Cozinha Fechada' };
+  }
+  if (day === 0) {
+    const open = hour >= 18 && hour <= 23;
+    return { isOpen: open, label: open ? 'Chapa Acesa Agora' : 'Cozinha Fechada' };
+  }
+  return { isOpen: true, label: 'Chapa Acesa Agora' };
+}

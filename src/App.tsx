@@ -12,19 +12,25 @@ import { HeroSection } from './components/HeroSection';
 import { InfoModal } from './components/InfoModal';
 import { MenuSection } from './components/MenuSection';
 import { Navbar } from './components/Navbar';
+import { OrderTrackerModal } from './components/OrderTrackerModal';
 import { PillarsSection } from './components/PillarsSection';
+import { ReviewModal } from './components/ReviewModal';
 import { TestimonialsSection } from './components/TestimonialsSection';
-import { MENU_ITEMS } from './data/menuData';
+import { MENU_ITEMS, REVIEWS } from './data/menuData';
 import type {
   AddonOption,
   CartItem,
+  ConfirmedOrder,
   DonenessOption,
   InfoModalType,
   MenuCategory,
   MenuItem,
+  ReviewItem,
 } from './types/order';
 
 const STORAGE_KEY = 'brasa_pura_bag_v1';
+const FAVORITES_KEY = 'brasa_pura_favorites_v1';
+const REVIEWS_KEY = 'brasa_pura_reviews_v1';
 
 function createInitialBag(): CartItem[] {
   const smash = MENU_ITEMS.find((i) => i.id === 'duplo-smash-trufado');
@@ -72,19 +78,64 @@ export default function App() {
     return createInitialBag();
   });
 
+  const [favoriteIds, setFavoriteIds] = useState<string[]>(() => {
+    try {
+      const raw = window.localStorage.getItem(FAVORITES_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as string[];
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // Ignore
+    }
+    return ['duplo-smash-trufado'];
+  });
+
+  const [reviews, setReviews] = useState<ReviewItem[]>(() => {
+    try {
+      const raw = window.localStorage.getItem(REVIEWS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as ReviewItem[];
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // Ignore
+    }
+    return REVIEWS;
+  });
+
   const [isBagOpen, setIsBagOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState<MenuCategory>('all');
   const [selectedDish, setSelectedDish] = useState<MenuItem | null>(null);
   const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
   const [infoModal, setInfoModal] = useState<InfoModalType>(null);
+  const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
+  const [activeOrderForTracker, setActiveOrderForTracker] =
+    useState<ConfirmedOrder | null>(null);
 
   useEffect(() => {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(bagItems));
     } catch {
-      // Ignore storage write errors
+      // Ignore
     }
   }, [bagItems]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(favoriteIds));
+    } catch {
+      // Ignore
+    }
+  }, [favoriteIds]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews));
+    } catch {
+      // Ignore
+    }
+  }, [reviews]);
 
   const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -179,6 +230,18 @@ export default function App() {
     setIsBagOpen(true);
   }
 
+  function handleToggleFavorite(itemId: string) {
+    setFavoriteIds((prev) =>
+      prev.includes(itemId)
+        ? prev.filter((id) => id !== itemId)
+        : [...prev, itemId]
+    );
+  }
+
+  function handleAddReview(newReview: ReviewItem) {
+    setReviews((prev) => [newReview, ...prev]);
+  }
+
   return (
     <div className="min-h-screen bg-brand-obsidian text-zinc-100 flex flex-col">
       <Navbar bagCount={bagCount} onOpenBag={() => setIsBagOpen(true)} />
@@ -217,6 +280,8 @@ export default function App() {
             onCategoryChange={setActiveCategory}
             onQuickAdd={handleQuickAdd}
             onSelectDish={setSelectedDish}
+            favoriteIds={favoriteIds}
+            onToggleFavorite={handleToggleFavorite}
           />
         </motion.div>
 
@@ -226,7 +291,10 @@ export default function App() {
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
-          <TestimonialsSection />
+          <TestimonialsSection
+            reviews={reviews}
+            onOpenReviewModal={() => setIsReviewModalOpen(true)}
+          />
         </motion.div>
       </main>
 
@@ -254,6 +322,17 @@ export default function App() {
       />
 
       <InfoModal type={infoModal} onClose={() => setInfoModal(null)} />
+
+      <ReviewModal
+        isOpen={isReviewModalOpen}
+        onClose={() => setIsReviewModalOpen(false)}
+        onSubmitReview={handleAddReview}
+      />
+
+      <OrderTrackerModal
+        order={activeOrderForTracker}
+        onClose={() => setActiveOrderForTracker(null)}
+      />
     </div>
   );
 }

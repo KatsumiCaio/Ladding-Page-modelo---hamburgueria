@@ -1,4 +1,4 @@
-export type MenuCategory = 'all' | 'smash' | 'defumados' | 'acompanhamentos' | 'bebidas';
+export type MenuCategory = 'all' | 'smash' | 'defumados' | 'acompanhamentos' | 'bebidas' | 'favorites';
 
 export type DonenessOption = 'Ao ponto da casa' | 'Mal passado' | 'Bem passado';
 
@@ -15,7 +15,7 @@ export interface MenuItem {
   shortDesc: string;
   description: string;
   price: number;
-  category: Exclude<MenuCategory, 'all'>;
+  category: Exclude<MenuCategory, 'all' | 'favorites'>;
   categoryLabel: string;
   weightLabel: string;
   tag?: string;

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Flame, Menu, ShoppingBag, X, Zap } from 'lucide-react';
+import { getStoreStatus } from '../data/menuData';
 
 interface NavbarProps {
   bagCount: number;
@@ -16,6 +17,7 @@ const NAV_LINKS = [
 
 export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const storeStatus = getStoreStatus();
 
   return (
     <header className="fixed top-0 left-0 right-0 z-40 bg-[#09090b]/92 border-b border-zinc-800/70 badge-blur">
@@ -51,12 +53,35 @@ export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
           </nav>
 
           {/* Zone 3: Bag Action + Primary Order CTA */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-4">
+            {/* Live Status Indicator (Issue #103) */}
+            <div className="hidden md:flex flex-col text-right pr-3 border-r border-zinc-800">
+              <span className={`inline-flex items-center justify-end gap-1.5 text-[11px] font-semibold tracking-wider uppercase ${storeStatus.isOpen ? 'text-emerald-400' : 'text-amber-400'}`}>
+                <span className="relative flex h-2 w-2">
+                  {storeStatus.isOpen && (
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  )}
+                  <span
+                    className={`relative inline-flex rounded-full h-2 w-2 ${
+                      storeStatus.isOpen ? 'bg-emerald-500' : 'bg-amber-500'
+                    }`}
+                  />
+                </span>
+                {storeStatus.label}
+              </span>
+              <a
+                href="tel:+5511994040599"
+                className="text-xs font-bold text-zinc-300 hover:text-brand-amber transition-colors"
+              >
+                (11) 99404-0599
+              </a>
+            </div>
+
             <button
               type="button"
               onClick={onOpenBag}
               aria-label={`Abrir sacola de pedidos com ${bagCount} itens`}
-              className="relative h-10 w-10 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-200 hover:text-brand-amber hover:border-brand-amber/60 transition-colors duration-150 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber"
+              className="relative h-10 w-10 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-200 hover:text-brand-amber hover:border-brand-amber/60 transition-colors duration-150 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber cursor-pointer"
             >
               <ShoppingBag className="w-5 h-5" />
               {bagCount > 0 && (
@@ -68,7 +93,7 @@ export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
 
             <a
               href="#cardapio"
-              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-amber hover:bg-amber-400 text-black font-bold text-xs uppercase tracking-wider shadow-lg shadow-brand-amber/20 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-amber hover:bg-amber-400 text-black font-bold text-xs uppercase tracking-wider shadow-lg shadow-brand-amber/20 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
             >
               <Zap className="w-3.5 h-3.5 fill-current" />
               Fazer Pedido
@@ -79,7 +104,7 @@ export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
               aria-expanded={mobileMenuOpen}
-              className="lg:hidden h-10 w-10 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-200 hover:text-brand-amber flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber"
+              className="lg:hidden h-10 w-10 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-200 hover:text-brand-amber flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
