@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   CheckCircle2,
+  ChefHat,
   Loader2,
   MapPin,
   Minus,
@@ -32,6 +33,7 @@ interface BagDrawerProps {
   onUpdateQuantity: (cartKey: string, delta: number) => void;
   onRemoveItem: (cartKey: string) => void;
   onClearBag: () => void;
+  onOrderConfirmed: (order: ConfirmedOrder) => void;
 }
 
 type DrawerStep = 'cart' | 'checkout' | 'confirmed';
@@ -46,6 +48,7 @@ export function BagDrawer({
   onUpdateQuantity,
   onRemoveItem,
   onClearBag,
+  onOrderConfirmed,
 }: BagDrawerProps) {
   const [step, setStep] = useState<DrawerStep>('cart');
   const [deliveryMode, setDeliveryMode] = useState<DeliveryMode>('delivery');
@@ -143,6 +146,7 @@ export function BagDrawer({
       onClearBag();
       setIsSubmitting(false);
       setStep('confirmed');
+      onOrderConfirmed(newOrder);
     }, 600);
   }
 
@@ -672,6 +676,16 @@ export function BagDrawer({
                 </div>
 
                 <div className="pt-5 space-y-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                    }}
+                    className="w-full py-3 rounded-xl bg-zinc-950 hover:bg-zinc-900 border border-emerald-500/50 text-emerald-400 font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-md"
+                  >
+                    <ChefHat className="w-4 h-4" />
+                    Acompanhar Status ao Vivo
+                  </button>
                   <a
                     href={getWhatsAppHref(confirmedOrder)}
                     target="_blank"

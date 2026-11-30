@@ -31,6 +31,7 @@ import type {
 const STORAGE_KEY = 'brasa_pura_bag_v1';
 const FAVORITES_KEY = 'brasa_pura_favorites_v1';
 const REVIEWS_KEY = 'brasa_pura_reviews_v1';
+const ACTIVE_ORDER_KEY = 'brasa_pura_active_order_v1';
 
 function createInitialBag(): CartItem[] {
   const smash = MENU_ITEMS.find((i) => i.id === 'duplo-smash-trufado');
@@ -73,7 +74,7 @@ export default function App() {
         if (Array.isArray(parsed)) return parsed;
       }
     } catch {
-      // Ignore storage read errors
+      // Ignore
     }
     return createInitialBag();
   });
@@ -111,7 +112,18 @@ export default function App() {
   const [infoModal, setInfoModal] = useState<InfoModalType>(null);
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   const [activeOrderForTracker, setActiveOrderForTracker] =
-    useState<ConfirmedOrder | null>(null);
+    useState<ConfirmedOrder | null>(() => {
+      try {
+        const raw = window.localStorage.getItem(ACTIVE_ORDER_KEY);
+        if (raw) {
+          return JSON.parse(raw) as ConfirmedOrder;
+        }
+      } catch {
+        // Ignore
+      }
+      return null;
+    });
+  const [isTrackerModalOpen, setIsTrackerModalOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -136,6 +148,21 @@ export default function App() {
       // Ignore
     }
   }, [reviews]);
+
+  useEffect(() => {
+    try {
+      if (activeOrderForTracker) {
+        window.localStorage.setItem(
+          ACTIVE_ORDER_KEY,
+          JSON.stringify(activeOrderForTracker)
+        );
+      } else {
+        window.localStorage.removeItem(ACTIVE_ORDER_KEY);
+      }
+    } catch {
+      // Ignore
+    }
+  }, [activeOrderForTracker]);
 
   const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -244,7 +271,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-brand-obsidian text-zinc-100 flex flex-col">
-      <Navbar bagCount={bagCount} onOpenBag={() => setIsBagOpen(true)} />
+      <Navbar
+        bagCount={bagCount}
+        onOpenBag={() => setIsBagOpen(true)}
+        hasActiveOrder={Boolean(activeOrderForTracker)}
+        onOpenTracker={() => setIsTrackerModalOpen(true)}
+      />
 
       <main className="flex-1">
         <motion.div
@@ -319,6 +351,10 @@ export default function App() {
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
         onClearBag={handleClearBag}
+        onOrderConfirmed={(order) => {
+          setActiveOrderForTracker(order);
+          setIsTrackerModalOpen(true);
+        }}
       />
 
       <InfoModal type={infoModal} onClose={() => setInfoModal(null)} />
@@ -330,8 +366,8 @@ export default function App() {
       />
 
       <OrderTrackerModal
-        order={activeOrderForTracker}
-        onClose={() => setActiveOrderForTracker(null)}
+        order={isTrackerModalOpen ? activeOrderForTracker : null}
+        onClose={() => setIsTrackerModalOpen(false)}
       />
     </div>
   );

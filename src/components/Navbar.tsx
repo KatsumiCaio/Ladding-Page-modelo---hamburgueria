@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { Flame, Menu, ShoppingBag, X, Zap } from 'lucide-react';
+import { ChefHat, Flame, Menu, ShoppingBag, X, Zap } from 'lucide-react';
 import { getStoreStatus } from '../data/menuData';
 
 interface NavbarProps {
   bagCount: number;
   onOpenBag: () => void;
+  hasActiveOrder: boolean;
+  onOpenTracker: () => void;
 }
 
 const NAV_LINKS = [
@@ -15,23 +17,28 @@ const NAV_LINKS = [
   { href: '#contato', label: 'Onde Estamos' },
 ];
 
-export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
+export function Navbar({
+  bagCount,
+  onOpenBag,
+  hasActiveOrder,
+  onOpenTracker,
+}: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const storeStatus = getStoreStatus();
 
   return (
     <header className="fixed top-0 left-0 right-0 z-40 bg-[#09090b]/92 border-b border-zinc-800/70 badge-blur">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-8 h-20">
+        <div className="flex items-center justify-between gap-4 sm:gap-8 h-20">
           {/* Zone 1: Single-line Brand Wordmark */}
           <a
             href="#inicio"
-            className="flex items-center gap-3 group whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber rounded-lg"
+            className="flex items-center gap-2.5 sm:gap-3 group whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber rounded-lg"
           >
             <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-amber to-amber-700 flex items-center justify-center text-black shadow-lg shadow-brand-amber/20 transition-transform duration-200 group-hover:rotate-6">
               <Flame className="w-5 h-5 fill-current" />
             </span>
-            <span className="font-display text-2xl font-bold tracking-wider text-white uppercase">
+            <span className="font-display text-xl sm:text-2xl font-bold tracking-wider text-white uppercase">
               BRASA <span className="text-brand-amber">PURA</span>
             </span>
           </a>
@@ -52,11 +59,28 @@ export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
             ))}
           </nav>
 
-          {/* Zone 3: Bag Action + Primary Order CTA */}
-          <div className="flex items-center gap-4">
+          {/* Zone 3: Actions */}
+          <div className="flex items-center gap-2.5 sm:gap-4">
+            {/* Active Order Tracker Button */}
+            {hasActiveOrder && (
+              <button
+                type="button"
+                onClick={onOpenTracker}
+                className="animate-bounce px-3 py-2 rounded-xl bg-emerald-500/25 border border-emerald-500 text-emerald-300 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer shadow-lg"
+                title="Ver Rastreamento do Pedido"
+              >
+                <ChefHat className="w-4 h-4" />
+                <span className="hidden sm:inline">Rastrear Pedido</span>
+              </button>
+            )}
+
             {/* Live Status Indicator (Issue #103) */}
-            <div className="hidden md:flex flex-col text-right pr-3 border-r border-zinc-800">
-              <span className={`inline-flex items-center justify-end gap-1.5 text-[11px] font-semibold tracking-wider uppercase ${storeStatus.isOpen ? 'text-emerald-400' : 'text-amber-400'}`}>
+            <div className="hidden sm:flex flex-col text-right pr-2 sm:pr-3 border-r border-zinc-800">
+              <span
+                className={`inline-flex items-center justify-end gap-1.5 text-[11px] font-semibold tracking-wider uppercase ${
+                  storeStatus.isOpen ? 'text-emerald-400' : 'text-amber-400'
+                }`}
+              >
                 <span className="relative flex h-2 w-2">
                   {storeStatus.isOpen && (
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -93,7 +117,7 @@ export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
 
             <a
               href="#cardapio"
-              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-amber hover:bg-amber-400 text-black font-bold text-xs uppercase tracking-wider shadow-lg shadow-brand-amber/20 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
+              className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-amber hover:bg-amber-400 text-black font-bold text-xs uppercase tracking-wider shadow-lg shadow-brand-amber/20 transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
             >
               <Zap className="w-3.5 h-3.5 fill-current" />
               Fazer Pedido
