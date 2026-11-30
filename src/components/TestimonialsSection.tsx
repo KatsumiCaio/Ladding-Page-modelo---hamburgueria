@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Star } from 'lucide-react';
 import { REVIEWS } from '../data/menuData';
 
@@ -9,7 +10,13 @@ export function TestimonialsSection() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Founder Quote & Manifesto */}
-        <div className="mb-16 p-8 lg:p-12 rounded-3xl bg-gradient-to-r from-zinc-900 via-zinc-900 to-black border border-zinc-800">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          className="mb-16 p-8 lg:p-12 rounded-3xl bg-gradient-to-r from-zinc-900 via-zinc-900 to-black border border-zinc-800"
+        >
           <div className="max-w-3xl">
             <p className="text-xs font-bold uppercase text-brand-amber tracking-widest mb-3">
               Manifesto do Pitmaster
@@ -34,10 +41,16 @@ export function TestimonialsSection() {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Verified Reviews Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8"
+        >
           <div>
             <h2 className="text-2xl font-bold text-white">
               Voz de quem já provou
@@ -58,13 +71,17 @@ export function TestimonialsSection() {
               4.9 / 5.0
             </span>
           </div>
-        </div>
+        </motion.div>
 
         {/* Reviews Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {REVIEWS.map((review) => (
-            <article
+          {REVIEWS.map((review, idx) => (
+            <motion.article
               key={review.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.5, delay: idx * 0.1, ease: 'easeOut' }}
               className="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800/80 flex flex-col justify-between"
             >
               <div>
@@ -92,7 +109,7 @@ export function TestimonialsSection() {
                   <p className="text-[11px] text-zinc-400">{review.source}</p>
                 </div>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>

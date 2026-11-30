@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Plus, SlidersHorizontal } from 'lucide-react';
 import { formatBRL } from '../data/menuData';
 import type { MenuCategory, MenuItem } from '../types/order';
@@ -35,7 +36,13 @@ export function MenuSection({
     <section id="cardapio" className="py-24 bg-brand-obsidian relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header & Interactive Category Tabs */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6"
+        >
           <div>
             <p className="text-xs font-bold tracking-[0.22em] text-brand-amber uppercase">
               Experiência Gastronômica
@@ -63,7 +70,7 @@ export function MenuSection({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => onCategoryChange(category.id)}
-                  className={`px-3.5 py-2 rounded-lg text-xs font-bold tracking-wide transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber ${
+                  className={`px-3.5 py-2 rounded-lg text-xs font-bold tracking-wide transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber cursor-pointer ${
                     isActive
                       ? 'bg-brand-amber text-black shadow-sm'
                       : 'text-zinc-300 hover:text-white hover:bg-zinc-800/80'
@@ -74,7 +81,7 @@ export function MenuSection({
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
         {/* Menu Grid */}
         {filteredItems.length === 0 ? (
@@ -85,16 +92,20 @@ export function MenuSection({
             <button
               type="button"
               onClick={() => onCategoryChange('all')}
-              className="mt-4 px-4 py-2 rounded-lg bg-brand-amber text-black text-xs font-bold uppercase tracking-wider"
+              className="mt-4 px-4 py-2 rounded-lg bg-brand-amber text-black text-xs font-bold uppercase tracking-wider cursor-pointer"
             >
               Ver Todo o Cardápio
             </button>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {filteredItems.map((item) => (
-              <article
+            {filteredItems.map((item, idx) => (
+              <motion.article
                 key={item.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-50px' }}
+                transition={{ duration: 0.5, delay: (idx % 3) * 0.1, ease: 'easeOut' }}
                 className="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-5 flex flex-col justify-between hover:border-brand-amber/45 transition-colors duration-200 group"
               >
                 <div>
@@ -102,7 +113,7 @@ export function MenuSection({
                     type="button"
                     onClick={() => onSelectDish(item)}
                     aria-label={`Personalizar ${item.name}`}
-                    className="relative w-full aspect-square rounded-xl overflow-hidden bg-black/70 mb-5 block text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber"
+                    className="relative w-full aspect-square rounded-xl overflow-hidden bg-black/70 mb-5 block text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber cursor-pointer"
                   >
                     <MenuImage
                       src={item.image}
@@ -133,7 +144,7 @@ export function MenuSection({
                   <button
                     type="button"
                     onClick={() => onSelectDish(item)}
-                    className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber rounded"
+                    className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber rounded cursor-pointer"
                   >
                     <h3 className="text-lg font-bold text-white group-hover:text-brand-amber transition-colors duration-150">
                       {item.name}
@@ -161,7 +172,7 @@ export function MenuSection({
                       onClick={() => onSelectDish(item)}
                       aria-label={`Personalizar ${item.name}`}
                       title="Personalizar ponto e adicionais"
-                      className="h-10 w-10 rounded-xl bg-zinc-800/90 hover:bg-zinc-700 text-zinc-200 flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber"
+                      className="h-10 w-10 rounded-xl bg-zinc-800/90 hover:bg-zinc-700 text-zinc-200 flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber cursor-pointer"
                     >
                       <SlidersHorizontal className="w-4 h-4" />
                     </button>
@@ -169,14 +180,14 @@ export function MenuSection({
                     <button
                       type="button"
                       onClick={() => onQuickAdd(item)}
-                      className="h-10 px-4 rounded-xl bg-zinc-800 hover:bg-brand-amber hover:text-black text-zinc-100 font-bold text-xs uppercase tracking-wider transition-colors duration-150 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber"
+                      className="h-10 px-4 rounded-xl bg-zinc-800 hover:bg-brand-amber hover:text-black text-zinc-100 font-bold text-xs uppercase tracking-wider transition-colors duration-150 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       Adicionar
                     </button>
                   </div>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
         )}

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { ArrowDown, Bike, Clock, Plus, Star } from 'lucide-react';
 import type { MenuItem } from '../types/order';
 import { HERO_FEATURED_IDS, formatBRL } from '../data/menuData';
@@ -47,7 +48,12 @@ export function HeroSection({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
           {/* Left Column: Proposition & Story */}
-          <div className="lg:col-span-4 text-center lg:text-left order-2 lg:order-1">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+            className="lg:col-span-4 text-center lg:text-left order-2 lg:order-1"
+          >
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-amber mb-5">
               100% Carne Angus Fresca · Moída no Dia
             </p>
@@ -96,10 +102,15 @@ export function HeroSection({
               </span>
               <span className="tabular-nums">Mais de 18.000 burgers entregues</span>
             </div>
-          </div>
+          </motion.div>
 
           {/* Center Column: Centerpiece Master Burger */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center relative order-1 lg:order-2">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.2, ease: 'easeOut' }}
+            className="lg:col-span-5 flex flex-col items-center justify-center relative order-1 lg:order-2"
+          >
             <button
               type="button"
               onClick={() => activeItem && onSelectDish(activeItem)}
@@ -108,7 +119,7 @@ export function HeroSection({
                   ? `Ver detalhes e personalizar ${activeItem.name}`
                   : 'Ver detalhes do hambúrguer'
               }
-              className="relative w-full max-w-[420px] aspect-square flex items-center justify-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber rounded-3xl"
+              className="relative w-full max-w-[420px] aspect-square flex items-center justify-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber rounded-3xl cursor-pointer"
             >
               <div className="absolute inset-0 bg-brand-amber/20 rounded-full blur-3xl transform scale-75 group-hover:scale-90 transition-transform duration-500 pointer-events-none" />
               {activeItem && (
@@ -141,17 +152,22 @@ export function HeroSection({
                   type="button"
                   onClick={() => onQuickAdd(activeItem)}
                   aria-label={`Adicionar ${activeItem.name} à sacola`}
-                  className="ml-1 px-2.5 py-1.5 rounded-lg bg-brand-amber hover:bg-amber-400 text-black text-[11px] font-extrabold uppercase tracking-wider transition-colors duration-150 inline-flex items-center gap-1 whitespace-nowrap shrink-0"
+                  className="ml-1 px-2.5 py-1.5 rounded-lg bg-brand-amber hover:bg-amber-400 text-black text-[11px] font-extrabold uppercase tracking-wider transition-colors duration-150 inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Plus className="w-3 h-3 stroke-[2.5]" />
                   Pedir
                 </button>
               </div>
             )}
-          </div>
+          </motion.div>
 
           {/* Right Column: Interactive Featured Burger Selector */}
-          <div className="lg:col-span-3 order-3">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3, ease: 'easeOut' }}
+            className="lg:col-span-3 order-3"
+          >
             <div className="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-5 badge-blur shadow-xl">
               <div className="flex items-center justify-between pb-3 mb-4 border-b border-zinc-800">
                 <span className="text-xs font-bold uppercase tracking-wider text-zinc-300">
@@ -172,7 +188,7 @@ export function HeroSection({
                       role="option"
                       aria-selected={isActive}
                       onClick={() => handleSelectFeatured(item.id)}
-                      className={`w-full flex items-center gap-3 p-2.5 rounded-xl text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber ${
+                      className={`w-full flex items-center gap-3 p-2.5 rounded-xl text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber cursor-pointer ${
                         isActive
                           ? 'bg-zinc-800/95 border border-brand-amber'
                           : 'bg-zinc-950/60 border border-zinc-800 hover:bg-zinc-800/70 hover:border-zinc-700'
@@ -211,7 +227,7 @@ export function HeroSection({
                 </span>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
