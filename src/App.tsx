@@ -4,6 +4,7 @@
  */
 
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { BagDrawer } from './components/BagDrawer';
 import { DishDetailModal } from './components/DishDetailModal';
 import { Footer } from './components/Footer';
@@ -183,20 +184,50 @@ export default function App() {
       <Navbar bagCount={bagCount} onOpenBag={() => setIsBagOpen(true)} />
 
       <main className="flex-1">
-        <HeroSection
-          menuItems={MENU_ITEMS}
-          onQuickAdd={handleQuickAdd}
-          onSelectDish={setSelectedDish}
-        />
-        <PillarsSection />
-        <MenuSection
-          items={MENU_ITEMS}
-          activeCategory={activeCategory}
-          onCategoryChange={setActiveCategory}
-          onQuickAdd={handleQuickAdd}
-          onSelectDish={setSelectedDish}
-        />
-        <TestimonialsSection />
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+        >
+          <HeroSection
+            menuItems={MENU_ITEMS}
+            onQuickAdd={handleQuickAdd}
+            onSelectDish={setSelectedDish}
+          />
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+        >
+          <PillarsSection />
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+        >
+          <MenuSection
+            items={MENU_ITEMS}
+            activeCategory={activeCategory}
+            onCategoryChange={setActiveCategory}
+            onQuickAdd={handleQuickAdd}
+            onSelectDish={setSelectedDish}
+          />
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+        >
+          <TestimonialsSection />
+        </motion.div>
       </main>
 
       <Footer
